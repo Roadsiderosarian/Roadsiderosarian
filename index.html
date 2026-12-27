@@ -40,10 +40,11 @@ img{display:block;width:100%;object-fit:cover}
 header{background:var(--bg);padding:6px max(5vw,18px)}
 header .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px}
 header a{color:var(--head);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
-header .name{font:400 25px Marcellus,Georgia,serif}
+header .name img{width:clamp(180px,19vw,230px);height:auto}
+@media(max-width:760px){header .name{width:100%;justify-content:center}header .name img{width:210px}}
 nav{display:flex;flex-wrap:wrap;gap:0 20px}nav a[aria-current]{box-shadow:inset 0 -3px #eda9b5}
 </style>
-<header><div class="in"><a class="name" href="#home">Roadside Rosarian</a>
+<header><div class="in"><a class="name" href="#home"><img id="shack" src="img/shack-peace.svg" width="1240" height="970" alt="Roadside Rosarian"></a>
 <nav aria-label="Main"><a href="#home">Home</a><a href="#fortuniana">Fortuniana</a><a href="#roses">Roses</a><a href="#garden">The garden</a><a href="#indoor">Grow room</a><a href="#buy">Where to buy</a><a href="#research">Research</a><a href="#about">About</a><a href="#thanks">Thanks</a></nav></div></header>
 
 <main>
@@ -282,13 +283,13 @@ nav{display:flex;flex-wrap:wrap;gap:0 20px}nav a[aria-current]{box-shadow:inset 
 <div class="band pink"><div class="in two top"><div><h1>Hi, I'm Cam Reynolds</h1><p>I propagate roses with modern grow room equipment and keep an outdoor rose garden in coastal North Carolina.</p><p>Roadside Rosarian is where I share both.</p></div>
 <figure style="margin:0"><img class="ph" style="aspect-ratio:1/1;object-position:50% 100%" src="img/blank-canvas.jpg" width="468" height="590" alt="A white gazebo ringed by a stone-edged bed, on a lawn under bare winter trees"><figcaption style="font-size:15px;margin-top:8px">The starting point, December 26, 2026.</figcaption></figure></div></div>
 <div class="band leaf"><div class="in"><h2>What I'm building</h2><p>I'm starting with about 6,000 square feet of lawn, a gazebo and a few stone-edged beds. By 2029 I hope to have a historic rose garden here, one that can stand up to any serious critic.</p><p>I'm working through the Master Gardener class, with the goal of becoming a Master Rosarian one day. This garden is where I plan to spend my time when I retire.</p><p>I want to understand roses deeply, and to build something my family and my hometown can be proud of.</p></div></div>
-<div class="band red"><div class="in"><h2>Why "Roadside Rosarian"</h2>
+<div class="band red"><div class="in two top"><div><h2>Why "Roadside Rosarian"</h2>
 <p>My hometown is Elizabeth City, North Carolina, on the Pasquotank River near the Albemarle Sound. It's known as the Harbor of Hospitality, and roses are part of the reason.</p>
 <p>In 1983 two neighbors, Fred Fearing and Joe Kramer, threw a small party for the boats at Mariners' Wharf. Joe cut roses from his own yard to give to the guests. It became a tradition, and the two became known as <a href="https://elizabethcitync.gov/public-boating">the Rose Buddies</a>. Boaters on the Great Loop, the long trip around the eastern half of the country, carried the story with them.</p>
 <p>That story always stayed with me.</p>
 <p>When I started planning a rose garden, I found that many newer roses are <a href="https://www.uspto.gov/patents/basics/apply/plant-patent">patented</a> and can't be propagated without permission. So I went looking for old ones instead.</p>
 <p>It became a weekend hobby. I drove the countryside looking for roses along the roadside, stopped at cemeteries, and talked with garden center owners. When I found a rose at someone's home, I knocked and asked for a cutting. Almost everyone was kind, and most wanted to hear the story.</p>
-<p>The 20 roses in <a href="#indoor">my tent</a> came from people who said yes. I want this garden to be built on historic roses and on roses my own county shared with me.</p></div></div>
+<p>The 20 roses in <a href="#indoor">my tent</a> came from people who said yes. I want this garden to be built on historic roses and on roses my own county shared with me.</p></div><img src="img/shack-red-large.svg" width="1240" height="970" loading="lazy" style="height:auto;align-self:center" alt="Drawing of a leaning red roadside shack with a patched tin roof, climbing roses and Roadside Rosarian painted on its side"></div></div>
 <div class="band pink"><div class="in"><h2>The garden gnomes</h2><p>Lily and Arlo are my French bulldogs, and they're coming along for the whole ride.</p><p>Most gardens have gnomes. Mine are alive, and they inspect everything.</p><div class="two" style="margin-top:24px">
 <figure style="margin:0"><img class="ph" style="aspect-ratio:1/1" src="img/gnomes-christmas.jpg" width="1085" height="1045" loading="lazy" alt="Two fawn French bulldogs looking up, one in a red sweater and one in a pink rose-patterned sweater"><figcaption style="font-size:15px;margin-top:8px">Arlo in red and Lily in pink, dressed for Christmas 2026.</figcaption></figure>
 <figure style="margin:0"><img class="ph" style="aspect-ratio:3/2" src="img/lily-arlo.jpg" width="930" height="620" loading="lazy" alt="Two fawn French bulldogs standing in the grass, both looking up to the left"><figcaption style="font-size:15px;margin-top:8px">On duty in the garden, December 26, 2026.</figcaption></figure></div></div></div>
@@ -302,9 +303,11 @@ nav{display:flex;flex-wrap:wrap;gap:0 20px}nav a[aria-current]{box-shadow:inset 
 <script>{
 document.documentElement.classList.add('js');
 const views=['home','fortuniana','roses','garden','indoor','propagation','pests','buy','research','about','thanks'];
+const shack={home:'peace',fortuniana:'rusty',roses:'blue',garden:'green',indoor:'rusty',propagation:'rusty',pests:'rusty',buy:'red',research:'blue',about:'peace',thanks:'green'};
 const show=move=>{const h=location.hash.slice(1),n=views.includes(h)?h:'home';
 views.forEach(v=>document.getElementById('v-'+v).classList.toggle('on',v===n));
 document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(n==='propagation'||n==='pests'?'indoor':n)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+document.getElementById('shack').src='img/shack-'+shack[n]+'.svg';
 if(move)scrollTo(0,0)};
 addEventListener('hashchange',()=>show(true));show(false);
 }</script>
